@@ -63,7 +63,8 @@
     "ctrl-shift-t": "tab.new",
     "cmd-s": "layout.toggle:sidebar",
     "super-s": "layout.toggle:sidebar",
-    "ctrl-s": "layout.toggle:sidebar"
+    "ctrl-s": "layout.toggle:sidebar",
+    "ctrl-shift-n": "new-space-picker-launcher.open"
   },
   "terminal": {
     "cmd-f": "terminal.search",
@@ -77,5 +78,14 @@
     "cmd-left": "send:\u0001",
     "cmd-right": "send:\u0005",
     "cmd-backspace": "send:\u0015"
+  },
+  "mod:new-space-picker": {
+    "tab": "new-space-picker.toggle-selection",
+    "shift-tab": "new-space-picker.focus-search",
+    "up": "new-space-picker.previous",
+    "down": "new-space-picker.next",
+    "k": "new-space-picker.type-k",
+    "j": "new-space-picker.type-j",
+    "enter": "new-space-picker.accept"
   }
 }
