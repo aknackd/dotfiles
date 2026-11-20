@@ -1,2 +1,7 @@
 *.log
 *.json
+
+.plugins.lock
+herdr.sock.agent
+
+config.toml.bak*
