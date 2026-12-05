@@ -20,7 +20,7 @@
         // "mpd",
         // "idle_inhibitor",
         // "privacy",
-        // "network",
+        "network",
         "pulseaudio",
         // "power-profiles-daemon",
         // "cpu",
@@ -28,7 +28,7 @@
         // "temperature",
         // "backlight",
         // "keyboard-state",
-        // "battery",
+        "battery",
         // "battery#bat2",
         "tray",
         "clock"
