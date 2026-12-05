@@ -16,6 +16,9 @@ hl.bind(main_mod .. " + CTRL + SHIFT + 4", hl.dsp.exec_cmd("$HOME/.local/bin/cap
 hl.bind(main_mod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd("swaylock -c 111111"))
 hl.bind(main_mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 
+hl.bind("ALT + Space", hl.dsp.exec_cmd("hex dictation toggle"))
+hl.bind("ALT + Shift + Space", hl.dsp.exec_cmd("hex paste-last"))
+
 hl.bind("CTRL + Space", hl.dsp.exec_cmd("vicinae toggle"))
 
 -- Focus windows
