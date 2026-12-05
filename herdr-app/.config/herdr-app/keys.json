@@ -60,6 +60,10 @@
     "ctrl-alt-,": "tab.rename",
     "ctrl-pagedown": "tab.next",
     "ctrl-pageup": "tab.prev",
+    "ctrl-}": "tab.next",
+    "ctrl-{": "tab.prev",
+    "cmd-}": "tab.next",
+    "cmd-{": "tab.prev",
     "ctrl-shift-t": "tab.new",
     "cmd-s": "layout.toggle:sidebar",
     "super-s": "layout.toggle:sidebar",
@@ -68,6 +72,7 @@
   },
   "terminal": {
     "cmd-f": "terminal.search",
+    "ctrl-shift-f": "terminal.search",
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
     "ctrl-shift-v": "terminal.paste",
