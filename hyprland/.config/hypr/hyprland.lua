@@ -35,6 +35,7 @@ local profile = os.getenv("HYPRLAND_CONFIG_PROFILE") or "desktop"
 local profiles = {
 	desktop = config_dir .. "/profiles/desktop.lua",
 	laptop = config_dir .. "/profiles/laptop.lua",
+	laptop_only = config_dir .. "/profiles/laptop-only.lua",
 }
 
 local profile_path = assert(profiles[profile], "Unknown profile: " .. profile)
