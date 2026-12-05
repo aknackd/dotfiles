@@ -135,6 +135,7 @@ return {
 
 		require("user.lsp.emmet-ls")
 		require("user.lsp.emmet-language-server")
+		require("user.lsp.gopls")
 		require("user.lsp.html")
 		require("user.lsp.htmx")
 		require("user.lsp.intelephense")
