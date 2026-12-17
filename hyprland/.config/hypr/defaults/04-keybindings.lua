@@ -41,6 +41,7 @@ hl.bind(main_mod .. " + SHIFT + l", hl.dsp.window.move({ direction = "right" }))
 hl.bind(main_mod .. " + SHIFT + k", hl.dsp.window.move({ direction = "up" }))
 hl.bind(main_mod .. " + SHIFT + j", hl.dsp.window.move({ direction = "down" }))
 
+hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.bind(main_mod .. " + 1", hl.dsp.focus({ workspace = 1 }))
 hl.bind(main_mod .. " + SHIFT + 1", hl.dsp.window.move({ workspace = 1 }))
 hl.bind(main_mod .. " + 2", hl.dsp.focus({ workspace = 2 }))

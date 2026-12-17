@@ -72,7 +72,7 @@ hl.config({
 	gestures = {
 		workspace_swipe_distance = 300,
 		workspace_swipe_touch = false,
-		workspace_swipe_invert = true,
+		workspace_swipe_invert = false,
 		workspace_swipe_touch_invert = false,
 		workspace_swipe_min_speed_to_force = 30,
 		workspace_swipe_cancel_ratio = 0.5,
