@@ -3,7 +3,14 @@
 # Simple script to select a region inside a Wayland compositor and either
 # copy it to the clipboard or open it for annotation.
 
-# TODO: Check dependencies
+declare -a DEPENDENCIES=(grim slurp notify-send satty wl-clipboard)
+
+for BIN in "${DEPENDENCIES[@]}"; do
+    if ! command -v "$BIN" >/dev/null; then
+        printf "ERROR$: Please install ${BIN} first before proceeding!\n" 1>&2
+        exit 1
+    fi
+done
 
 if [[ "$(uname -s)" != "Linux" ]]; then
     printf "ERROR: This script can only run on Linux!\n" 1>&2
