@@ -23,7 +23,7 @@ function install::dotfiles() {
     case "$(uname -s)" in
     Linux)
         echo "${GREEN}:: Linking linux-specific dotfiles ...${RESET}"
-        stow herbstluftwm hyprland i3 polybar rofi sway waybar xorg --target "$HOME" --verbose
+        stow hyprland i3 polybar rofi sway waybar xorg --target "$HOME" --verbose
         ;;
     Darwin)
         echo "${GREEN}:: Linking macOS-specific dotfiles ...${RESET}"
