@@ -1,14 +1,14 @@
 -- Shared keyboard and mouse bindings.
 
-local programs = dofile(os.getenv("XDG_CONFIG_HOME") .. "/hypr/defaults/programs.lua")
-local main_mod = programs.main_mod
+local settings = dofile(os.getenv("XDG_CONFIG_HOME") .. "/hypr/settings.lua")
+local main_mod = settings.main_mod
 
-hl.bind(main_mod .. " + Return", hl.dsp.exec_cmd(programs.terminal))
+hl.bind(main_mod .. " + Return", hl.dsp.exec_cmd(settings.programs.terminal))
 hl.bind(main_mod .. " + SHIFT + Q", hl.dsp.window.close())
 hl.bind(main_mod .. " + SHIFT + E", hl.dsp.exit())
 hl.bind(main_mod .. " + SHIFT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(main_mod .. " + SHIFT + F", hl.dsp.exec_cmd("hyprctl dispatch togglefullscreen"))
-hl.bind(main_mod .. " + D", hl.dsp.exec_cmd(programs.menu))
+hl.bind(main_mod .. " + D", hl.dsp.exec_cmd(settings.programs.menu))
 hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
 
 hl.bind(main_mod .. " + CTRL + 4", hl.dsp.exec_cmd("$HOME/.local/bin/capture-screen --annotate"))
@@ -19,7 +19,7 @@ hl.bind(main_mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 hl.bind("ALT + Space", hl.dsp.exec_cmd("hex dictation toggle"))
 hl.bind("ALT + Shift + Space", hl.dsp.exec_cmd("hex paste-last"))
 
-hl.bind("CTRL + Space", hl.dsp.exec_cmd("vicinae toggle"))
+hl.bind("CTRL + Space", hl.dsp.exec_cmd(settings.programs.launcher))
 
 -- Focus windows
 hl.bind(main_mod .. " + left", hl.dsp.focus({ direction = "left" }))
