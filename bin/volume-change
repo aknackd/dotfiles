@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+	printf 'Usage: %s <up|increase|down|decrease>\n' "${0##*/}" >&2
+}
+
+if (( $# != 1 )); then
+	usage
+	exit 2
+fi
+
+case "$1" in
+up | increase)
+	wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+
+	;;
+down | decrease)
+	wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+	;;
+*)
+	printf 'volume-change: invalid direction: %s\n' "$1" >&2
+	usage
+	exit 2
+	;;
+esac
+
+volume_state=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+read -r _ volume _ <<<"$volume_state"
+volume_percent=$(awk -v volume="$volume" 'BEGIN { printf "%.0f", volume * 100 }')
+
+if [[ $volume_state == *"[MUTED]"* ]]; then
+	icon=audio-volume-muted
+elif (( volume_percent < 34 )); then
+	icon=audio-volume-low
+elif (( volume_percent < 67 )); then
+	icon=audio-volume-medium
+else
+	icon=audio-volume-high
+fi
+
+notify-send \
+	--app-name=Volume \
+	--expire-time=1000 \
+	--hint=string:x-canonical-private-synchronous:volume \
+	--hint="int:value:$volume_percent" \
+	--icon="$icon" \
+	"Volume" "$volume_percent%"
+
+canberra-gtk-play --id=audio-volume-change --volume=-12.0

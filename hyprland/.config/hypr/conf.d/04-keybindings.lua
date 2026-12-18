@@ -74,6 +74,10 @@ hl.bind(main_mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 local repeating = { locked = true, repeating = true }
 
+local function volume_cmd(command)
+	return hl.dsp.exec_cmd("$HOME/.local/bin/volume-change " .. command)
+end
+
 local function brightness_cmd(change)
 	return hl.dsp.exec_cmd(
 		"brightnessctl -e4 -n2 set "
@@ -86,8 +90,8 @@ local function brightness_cmd(change)
 	)
 end
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), repeating)
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), repeating)
+hl.bind("XF86AudioRaiseVolume", volume_cmd("increase"), repeating)
+hl.bind("XF86AudioLowerVolume", volume_cmd("decrease"), repeating)
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), repeating)
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), repeating)
 hl.bind("XF86MonBrightnessUp", brightness_cmd("5%+"), repeating)
