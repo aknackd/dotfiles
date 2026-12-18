@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+	printf 'Usage: %s <up|increase|down|decrease>\n' "${0##*/}" >&2
+}
+
+if (( $# != 1 )); then
+	usage
+	exit 2
+fi
+
+case "$1" in
+up | increase)
+	brightnessctl -e4 -n2 set 5%+
+	;;
+down | decrease)
+	brightnessctl -e4 -n2 set 5%-
+	;;
+*)
+	printf 'brightness-change: invalid direction: %s\n' "$1" >&2
+	usage
+	exit 2
+	;;
+esac
+
+brightness_percent=$(brightnessctl -e4 -n2 -m | cut -d, -f4 | tr -d '%')
+
+notify-send \
+	--app-name=Brightness \
+	--expire-time=1000 \
+	--hint=string:x-canonical-private-synchronous:brightness \
+	--hint="int:value:$brightness_percent" \
+	"Brightness" "$brightness_percent%"

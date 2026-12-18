@@ -78,24 +78,16 @@ local function volume_cmd(command)
 	return hl.dsp.exec_cmd("$HOME/.local/bin/volume-change " .. command)
 end
 
-local function brightness_cmd(change)
-	return hl.dsp.exec_cmd(
-		"brightnessctl -e4 -n2 set "
-			.. change
-			.. " && value=$(brightnessctl -e4 -n2 -m | cut -d, -f4 | tr -d '%')"
-			.. " && notify-send -a 'Brightness'"
-			.. " --expire-time=1000"
-			.. " --hint=string:x-canonical-private-synchronous:brightness"
-			.. ' --hint=int:value:"$value" "Brightness" "$value%"'
-	)
+local function brightness_cmd(direction)
+	return hl.dsp.exec_cmd("$HOME/.local/bin/brightness-change " .. direction)
 end
 
 hl.bind("XF86AudioRaiseVolume", volume_cmd("increase"), repeating)
 hl.bind("XF86AudioLowerVolume", volume_cmd("decrease"), repeating)
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), repeating)
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), repeating)
-hl.bind("XF86MonBrightnessUp", brightness_cmd("5%+"), repeating)
-hl.bind("XF86MonBrightnessDown", brightness_cmd("5%-"), repeating)
+hl.bind("XF86MonBrightnessUp", brightness_cmd("increase"), repeating)
+hl.bind("XF86MonBrightnessDown", brightness_cmd("decrease"), repeating)
 
 local locked = { locked = true }
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), locked)
