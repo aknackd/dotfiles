@@ -35,6 +35,7 @@
     "mode": "off"
   },
   "prompt": {
+    "hints": false,
     "image_preview": true
   }
 }
