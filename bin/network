@@ -22,8 +22,8 @@ function ethernet::stop() {
 
 function _ethernet() {
     case "$1" in
-        start|up|connect)     ethernet::start ;;
-        stop|down|disconnect) ethernet::stop  ;;
+    start | up | connect) ethernet::start ;;
+    stop | down | disconnect) ethernet::stop ;;
     esac
 }
 
@@ -39,18 +39,19 @@ function wifi::stop() {
 
 function _wifi() {
     case "$1" in
-        start|up|connect)     wifi::start ;;
-        stop|down|disconnect) wifi::stop  ;;
+    start | up | connect) wifi::start ;;
+    stop | down | disconnect) wifi::stop ;;
     esac
 }
 
 function show_status() {
-    set -x ; nmcli connection show
+    set -x
+    nmcli connection show
 }
 
 case "$1" in
-    ethernet|eth)  _ethernet "$2" ;;
-    wifi|wireless) _wifi "$2"     ;;
-    status)        show_status    ;;
-    *)             usage          ;;
+ethernet | eth) _ethernet "$2" ;;
+wifi | wireless) _wifi "$2" ;;
+status) show_status ;;
+*) usage ;;
 esac

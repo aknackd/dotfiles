@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 
-function free::linux () {
+function free::linux() {
     /usr/bin/free -m
 }
 
-function free::macos () {
+function free::macos() {
     # local total_rss_in_bytes
     local total_physical_memory_in_bytes
     local vm_stats_pattern
@@ -18,23 +18,23 @@ function free::macos () {
 
     total_physical_memory_in_bytes=$(sysctl -n 'hw.memsize')
 
-    printf "Total Physical Memory:  %8s MB\n" "$(( ${total_physical_memory_in_bytes} / 1024 / 1024 ))"
+    printf "Total Physical Memory:  %8s MB\n" "$((${total_physical_memory_in_bytes} / 1024 / 1024))"
     # printf "Real Memory Total (ps): %14s MB\n" "$(( ${total_rss_in_bytes} / 1024 / 1024 ))"
 
     vm_stats_pattern="^(.+):.*\.$"
 
-    (vm_stat | while read -r line ; do
+    (vm_stat | while read -r line; do
         if [[ "$line" =~ $vm_stats_pattern ]]; then
             key="$(echo "${BASH_REMATCH[1]}" | sed 's|\"||g; s| |_|g; s|-|_|g;' | tr '[:upper:]' '[:lower:]')"
             value="$(echo "$line" | rev | cut -d ' ' -f 1 | rev | sed 's/\.$//')"
 
-            size_in_mb="$(( "${value}" * 4096 / 1024 / 1024 ))"
+            size_in_mb="$(("${value}" * 4096 / 1024 / 1024))"
 
             case "$key" in
-                pages_wired_down) printf "1|Wired Memory:           %8s MB\n" "$size_in_mb" ;;
-                pages_active)     printf "2|Active Memory:          %8s MB\n" "$size_in_mb" ;;
-                pages_inactive)   printf "3|Inactive Memory:        %8s MB\n" "$size_in_mb" ;;
-                pages_free)       printf "4|Free Memory:            %8s MB\n" "$size_in_mb" ;;
+            pages_wired_down) printf "1|Wired Memory:           %8s MB\n" "$size_in_mb" ;;
+            pages_active) printf "2|Active Memory:          %8s MB\n" "$size_in_mb" ;;
+            pages_inactive) printf "3|Inactive Memory:        %8s MB\n" "$size_in_mb" ;;
+            pages_free) printf "4|Free Memory:            %8s MB\n" "$size_in_mb" ;;
             esac
 
             vm_stats[$key]="$value"
@@ -42,7 +42,7 @@ function free::macos () {
     done) | sort | cut -d '|' -f 2-
 }
 
-function free::freebsd () {
+function free::freebsd() {
     local pagesize
     local total
     local wired
@@ -54,15 +54,15 @@ function free::freebsd () {
     local used
 
     pagesize="$(sysctl -n hw.pagesize)"
-    total="$(( $(sysctl -n hw.physmem) / 1024 / 1024 ))"
-    wired="$(( $(sysctl -n vm.stats.vm.v_page_count) * $pagesize / 1024 / 1024 ))"
-    active="$(( $(sysctl -n vm.stats.vm.v_active_count) * $pagesize / 1024 / 1024 ))"
-    inactive="$(( $(sysctl -n vm.stats.vm.v_inactive_count) * $pagesize / 1024 / 1024 ))"
-    cached="$(( $(sysctl -n vm.stats.vm.v_cache_count) * $pagesize / 1024 / 1024 ))"
-    free="$(( $(sysctl -n vm.stats.vm.v_free_count) * $pagesize / 1024 / 1024 ))"
+    total="$(($(sysctl -n hw.physmem) / 1024 / 1024))"
+    wired="$(($(sysctl -n vm.stats.vm.v_page_count) * $pagesize / 1024 / 1024))"
+    active="$(($(sysctl -n vm.stats.vm.v_active_count) * $pagesize / 1024 / 1024))"
+    inactive="$(($(sysctl -n vm.stats.vm.v_inactive_count) * $pagesize / 1024 / 1024))"
+    cached="$(($(sysctl -n vm.stats.vm.v_cache_count) * $pagesize / 1024 / 1024))"
+    free="$(($(sysctl -n vm.stats.vm.v_free_count) * $pagesize / 1024 / 1024))"
 
-    available="$(( $inactive + $cached + $free ))"
-    used="$(( $total - $available ))"
+    available="$(($inactive + $cached + $free))"
+    used="$(($total - $available))"
 
     printf "Total Physical Memory:  %8s MB\n" "$total"
     printf "Wired Memory:           %8s MB\n" "$wired"
@@ -72,15 +72,15 @@ function free::freebsd () {
     printf "Free Memory:            %8s MB\n" "$free"
 }
 
-function free::unsupported () {
+function free::unsupported() {
     printf "ERROR: Unsupported platform\n" >&2
     printf "Only Linux, macOS, and FreeBSD are supported\n" >&2
     exit 1
 }
 
 case $(uname -s) in
-    Linux)   free::linux ;;
-    Darwin)  free::macos ;;
-    FreeBSD) free::freebsd ;;
-    *)       free::unsupported ;;
+Linux) free::linux ;;
+Darwin) free::macos ;;
+FreeBSD) free::freebsd ;;
+*) free::unsupported ;;
 esac

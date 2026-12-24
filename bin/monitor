@@ -60,15 +60,18 @@ declare -r EXTERNAL_MONITOR_POSITION="${EXTERNAL_MONITOR_POSITION:-$DEFAULT_EXTE
 
 function monitor::set_device_and_resoution() {
     set -x
-    xrandr                                      \
-        --output "$EXTERNAL_MONITOR_DEVICE"     \
-        --mode "$EXTERNAL_MONITOR_RESOLUTION"   \
-        --"$EXTERNAL_MONITOR_POSITION" eDP-1    \
+    xrandr \
+        --output "$EXTERNAL_MONITOR_DEVICE" \
+        --mode "$EXTERNAL_MONITOR_RESOLUTION" \
+        --"$EXTERNAL_MONITOR_POSITION" eDP-1 \
         --auto
 }
 
 function backlight::get_brightness() {
-    ( set -x ; cat "$DISPLAY_BACKLIGHT/brightness" )
+    (
+        set -x
+        cat "$DISPLAY_BACKLIGHT/brightness"
+    )
 }
 
 function backlight::set_brightness() {
@@ -77,12 +80,15 @@ function backlight::set_brightness() {
         exit 1
     fi
 
-    ( set -x ; sudo bash -c "echo $1 > ${DISPLAY_BACKLIGHT}/brightness" )
+    (
+        set -x
+        sudo bash -c "echo $1 > ${DISPLAY_BACKLIGHT}/brightness"
+    )
 }
 
 case "$1" in
-    get-brightness) backlight::get_brightness         ;;
-    set-brightness) backlight::set_brightness "$2"    ;;
-    refresh)        monitor::set_device_and_resoution ;;
-    *)              usage                             ;;
+get-brightness) backlight::get_brightness ;;
+set-brightness) backlight::set_brightness "$2" ;;
+refresh) monitor::set_device_and_resoution ;;
+*) usage ;;
 esac

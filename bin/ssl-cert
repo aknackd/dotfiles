@@ -10,7 +10,6 @@ fi
 HOST="$1"
 PORT="${2:-443}"
 
-echo -n | \
-    openssl s_client -connect $HOST:$PORT 2>/dev/null | \
+echo -n |
+    openssl s_client -connect $HOST:$PORT 2>/dev/null |
     sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p'
-
