@@ -176,7 +176,7 @@
         "interval": 300,
         // "format-wifi": "{essid} ({signalStrength}%) ",
         "format-wifi": "{essid} ",
-        "format-ethernet": "{ipaddr}/{cidr} ",
+        "format-ethernet": "",
         // "tooltip-format": "{ifname} via {gwaddr} ",
         "tooltip-format": "{frequency} GHz ({signalStrength}%) ",
         "format-linked": "{ifname} (No IP) ",
