@@ -28,6 +28,9 @@ esac
 volume_state=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
 read -r _ volume _ <<<"$volume_state"
 volume_percent=$(awk -v volume="$volume" 'BEGIN { printf "%.0f", volume * 100 }')
+sink_info=$(wpctl inspect @DEFAULT_AUDIO_SINK@ 2>/dev/null || true)
+sink_description=$(sed -n 's/^[[:space:]]*\* node.description = "\(.*\)"$/\1/p' <<<"$sink_info" | head -n1)
+sink_description=${sink_description:-Default audio output}
 
 if [[ $volume_state == *"[MUTED]"* ]]; then
 	icon=audio-volume-muted
@@ -45,6 +48,6 @@ notify-send \
 	--hint=string:x-canonical-private-synchronous:volume \
 	--hint="int:value:$volume_percent" \
 	--icon="$icon" \
-	"Volume" "$volume_percent%"
+	"Volume" "$sink_description — $volume_percent%"
 
 canberra-gtk-play --id=audio-volume-change --volume=-12.0

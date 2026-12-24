@@ -201,6 +201,9 @@
             "car": "🚗",
             "default": ["🔈", "🔉", "🔊"]
         },
+        "on-scroll-up": "$HOME/.local/bin/volume-change increase",
+        "on-scroll-down": "$HOME/.local/bin/volume-change decrease",
+        "tooltip": false,
         "on-click": "pavucontrol"
     },
     "custom/media": {
