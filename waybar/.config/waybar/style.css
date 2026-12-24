@@ -38,6 +38,7 @@
 }
 
 #window {
+  /*
   border-radius: 20px;
   padding-left: 10px;
   padding-right: 10px;
@@ -45,6 +46,7 @@
   background-color: #404040;
   color: white;
   font-weight: bold;
+  */
 }
 
 #backlight,
