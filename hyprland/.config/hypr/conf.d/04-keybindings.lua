@@ -14,7 +14,6 @@ hl.bind(main_mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(main_mod .. " + CTRL + 4", hl.dsp.exec_cmd("$HOME/.local/bin/capture-screen --annotate"))
 hl.bind(main_mod .. " + CTRL + SHIFT + 4", hl.dsp.exec_cmd("$HOME/.local/bin/capture-screen --clipboard"))
 hl.bind(main_mod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd("swaylock -c 111111"))
-hl.bind(main_mod .. " + SHIFT + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 
 hl.bind("ALT + Space", hl.dsp.exec_cmd("hex dictation toggle"))
 hl.bind("ALT + Shift + Space", hl.dsp.exec_cmd("hex paste-last"))
