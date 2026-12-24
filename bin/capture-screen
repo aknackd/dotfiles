@@ -3,7 +3,7 @@
 # Simple script to select a region inside a Wayland compositor and either
 # copy it to the clipboard or open it for annotation.
 
-declare -a DEPENDENCIES=(grim slurp notify-send satty wl-clipboard)
+declare -a DEPENDENCIES=(grim slurp notify-send satty wl-copy)
 
 for BIN in "${DEPENDENCIES[@]}"; do
     if ! command -v "$BIN" >/dev/null; then
