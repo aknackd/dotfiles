@@ -31,6 +31,7 @@
         // "keyboard-state",
         // "sway/language",
         "battery",
+        "custom/mouse-battery",
         // "battery#bat2",
         "clock",
         "tray"
@@ -210,6 +211,14 @@
         "escape": true,
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
+    },
+    "custom/mouse-battery": {
+        "format": "🖱️ {text}",
+        "return-type": "json",
+        "exec": "bash $HOME/.config/waybar/mouse-battery.sh",
+        "interval": 300,
+        "hide-empty-text": true,
+        "tooltip": true
     },
     "custom/power": {
         "format" : "⏻ ",
