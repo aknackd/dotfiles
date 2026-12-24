@@ -2,7 +2,7 @@
 
 # Simple script to perform various administrative actions on BTRFS subvolumes.
 
-SELF="$(basename "$0")"
+SELF="${0##*/}"
 
 # Colors
 RED="$(echo -e "\033[0;31m")"

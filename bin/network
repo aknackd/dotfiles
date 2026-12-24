@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-readonly SELF="$0"
+readonly SELF="${0##*/}"
 
 readonly ETHERNET_INTERFACE=${ETHERNET_INTERFACE:-enp193s0f3u1}
 readonly WIFI_INTERFACE=${WIFI_INTERFACE:-wlp1s0}

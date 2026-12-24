@@ -12,7 +12,7 @@ fi
 
 # @@@ Check if xrandr is available in PATH
 
-readonly SELF=$0
+readonly SELF="${0##*/}"
 
 declare -r DEFAULT_DISPLAY_BACKLIGHT="$(find /sys/class/backlight -type l | head -n 1)"
 declare -r DEFAULT_EXTERNAL_MONITOR_POSITION="above"

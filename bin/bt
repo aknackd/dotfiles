@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2155
 
-readonly SELF=$0
+readonly SELF="${0##*/}"
 
 function usage() {
     1>&2 printf "Usage: %s ACTION [OPTIONS]\n\n" "$SELF"
