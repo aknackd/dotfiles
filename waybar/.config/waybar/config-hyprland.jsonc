@@ -95,12 +95,15 @@
         },
         "format": "{capacity}% {icon}",
         "format-full": "{capacity}% {icon}",
-        "format-charging": "{capacity}% ",
-        "format-plugged": "{capacity}% ",
+        "format-charging": "{capacity}% {icon}",
+        "format-plugged": "{capacity}% 🔌",
         "format-alt": "{time} {icon}",
         // "format-good": "", // An empty format will hide the module
         // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
+        "format-icons": {
+            "default": ["🪫", "🔋", "🔋", "🔋", "🔋"],
+            "charging": ["🪫⚡", "🔋⚡", "🔋⚡", "🔋⚡", "🔋⚡"]
+        }
     },
     "battery#bat2": {
         "bat": "BAT2"
@@ -133,19 +136,19 @@
         // "scroll-step": 1, // %, can be a float
         // "format": "{volume}% {icon} {format_source}",
         "format": "{volume}% {icon}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": " {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
+        "format-bluetooth": "{volume}% {icon} 🔗 {format_source}",
+        "format-bluetooth-muted": "🔇 {icon} 🔗 {format_source}",
+        "format-muted": "🔇 {format_source}",
+        "format-source": "{volume}% 🎙️",
+        "format-source-muted": "🤐",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
+            "headphone": "🎧",
+            "hands-free": "📞",
+            "headset": "🎧",
+            "phone": "📱",
+            "portable": "📱",
+            "car": "🚗",
+            "default": ["🔈", "🔉", "🔊"]
         },
         "on-click": "pavucontrol"
     },
