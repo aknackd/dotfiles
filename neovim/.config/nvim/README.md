@@ -9,7 +9,7 @@ than constantly editing scripts:
 |-------------------------------|---------------------------------------------------------------|------------------|
 | `NVIM_BACKGROUND`             | Sets the background ("light" or "dark")                       | "dark"           |
 | `NVIM_CLIPBOARD_OS_SYNC`      | Sync clipboard between the OS AND Neovim                      | "false"          |
-| `NVIM_COLORSCHEME`            | Sets the colorscheme                                          | "hybrid_reverse" |
+| `NVIM_COLORSCHEME`            | Sets the colorscheme                                          | "catppuccin"     |
 | `NVIM_DISABLE_ARROW_KEYS`     | Disable arrow keys in normal mode                             | "false"          |
 | `NVIM_LUALINE_DISPLAY_BUFFER_TOKENS` | Show an approximate current-buffer token count in Lualine | "false" |
 | `NVIM_LUALINE_BUFFER_TOKENS_MAX_BYTES` | Maximum buffer size to estimate, in bytes | `1048576` |

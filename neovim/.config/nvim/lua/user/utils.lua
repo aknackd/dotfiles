@@ -125,7 +125,7 @@ end
 ---variable.
 ---@return string
 function M.get_colorscheme()
-	return M.env("NVIM_COLORSCHEME", "hybrid_reverse")
+	return M.env("NVIM_COLORSCHEME", "catppuccin")
 end
 
 ---Returns the OS directory separator.
