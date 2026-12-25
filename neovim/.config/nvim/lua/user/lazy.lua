@@ -24,6 +24,7 @@ vim.opt.rtp:prepend(lazy_install_path)
 
 require("lazy").setup({
 	{ import = "user.plugins" },
+	{ import = "user.plugins.colorschemes" },
 }, {
 	ui = {
 		-- If you are using a Nerd Font: set icons to an empty table which will
