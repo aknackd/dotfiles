@@ -17,7 +17,7 @@ export ANDROID_SDK_ROOT=$HOME/Library/Android/sdk
 export MYSQL_PS1="[\u@\h]\n(mysql::\d)> "
 export BAT_STYLE="changes"
 export BAT_THEME="Monokai Extended Bright"
-export GOPATH="$HOME/go"
+export GOPATH="$HOME/.cache/go"
 export KOPIA_CHECK_FOR_UPDATES=false
 
 export NVIM_BACKGROUND='dark'
