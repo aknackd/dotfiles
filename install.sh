@@ -47,6 +47,101 @@ function install::dotfiles() {
     chmod 0600 "$HOME/.ssh/config" "$HOME/.ssh/conf.d/home/config" "$HOME/.ssh/conf.d/home/config"
 }
 
+function setup::firefox() {
+    local dotfiles_dir firefox_profiles_root zen_profiles_root browser profiles_root profiles_ini profile status=0
+
+    dotfiles_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)" || return 1
+
+    case "$(uname -s)" in
+    Linux)
+        firefox_profiles_root="$HOME/.mozilla/firefox"
+        zen_profiles_root="$HOME/.zen"
+        ;;
+    Darwin)
+        firefox_profiles_root="$HOME/Library/Application Support/Firefox"
+        zen_profiles_root="$HOME/Library/Application Support/zen"
+        ;;
+    *)
+        echo "${BLUE}:: Skipping Firefox and Zen browser profiles on this platform.${RESET}"
+        return 0
+        ;;
+    esac
+
+    for browser in firefox zen-browser; do
+        if [[ "$browser" == "firefox" ]]; then
+            profiles_root="$firefox_profiles_root"
+        else
+            profiles_root="$zen_profiles_root"
+        fi
+
+        profiles_ini="$profiles_root/profiles.ini"
+        if [[ ! -f "$profiles_ini" ]]; then
+            echo "${BLUE}:: No ${browser} profiles found; skipping.${RESET}"
+            continue
+        fi
+
+        echo "${GREEN}:: Linking ${browser} user.js profiles ...${RESET}"
+        while IFS= read -r profile; do
+            [[ -n "$profile" ]] || continue
+            if [[ ! -d "$profile" ]]; then
+                echo "${BLUE}:: Skipping missing ${browser} profile: ${profile}${RESET}"
+                continue
+            fi
+
+            if ! stow --dir="$dotfiles_dir" --target="$profile" --verbose "$browser"; then
+                echo "${RED}ERROR${RESET}: Failed to link ${browser} user.js in ${profile}" >&2
+                status=1
+            fi
+        done < <(awk -v profile_root="$profiles_root" '
+            function trim(value) {
+                sub(/^[[:space:]]+/, "", value)
+                sub(/[[:space:]]+$/, "", value)
+                return value
+            }
+            function emit_profile() {
+                if (section ~ /^\[Profile[0-9]+\]$/ && profile_path != "") {
+                    if (is_relative == "0" || profile_path ~ /^\//) {
+                        print profile_path
+                    } else {
+                        print profile_root "/" profile_path
+                    }
+                }
+            }
+            BEGIN {
+                section = ""
+                profile_path = ""
+                is_relative = "1"
+            }
+            /^[[:space:]]*\[/ {
+                emit_profile()
+                section = trim($0)
+                profile_path = ""
+                is_relative = "1"
+                next
+            }
+            {
+                separator = index($0, "=")
+                if (separator == 0) {
+                    next
+                }
+
+                key = trim(substr($0, 1, separator - 1))
+                value = trim(substr($0, separator + 1))
+                if (key == "Path") {
+                    profile_path = value
+                } else if (key == "IsRelative") {
+                    is_relative = value
+                }
+            }
+            END {
+                emit_profile()
+            }
+        ' "$profiles_ini")
+    done
+
+    return "$status"
+}
+
 function setup::fzf() {
     if [ ! -d "$HOME/.fzf" ]; then
         echo "${GREEN}:: Setting up fzf ...${RESET}"
@@ -75,6 +170,7 @@ function install::sway_themes() {
 
 check::dependencies
 install::dotfiles
+[[ "${SKIP_FIREFOX:-n}" == "y" ]] || setup::firefox
 [[ "${SKIP_TMUX:-n}" == "y" ]] || setup::tmux
 [[ "${INSTALL_FZF:-n}" == "y" ]] && setup::fzf
 [[ "${INSTALL_SWAY_THEMES:-n}" == "y" ]] && install::sway_themes
