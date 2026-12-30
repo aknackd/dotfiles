@@ -40,6 +40,7 @@
 
 [init]
     defaultBranch = main
+    defaultObjectFormat = sha256
 
 [filter "lfs"]
 	smudge = git-lfs smudge -- %f
